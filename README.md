@@ -31,6 +31,7 @@ Runs locally with no server or account. Requires Chrome 120+.
 - Nested folders and root-level bookmarks
 - Search by title, URL, and folder name
 - Add the current tab from the toolbar menu, page context menu, or popup
+- Open a bookmark in the current tab, or in a new tab with Ctrl/Cmd+click, middle-click, or the context menu
 - Optional import of selected Chrome folders/pages into a MarkNest folder
 - Storage modes: directory auto-save, single-file auto-save, or manual export
 - Password set / change / disable / reset (reset does not delete bookmarks)

@@ -136,6 +136,7 @@
   "contextAddTab": { "message": "このタブを追加" },
   "contextAddPage": { "message": "MarkNest に追加" },
   "openInCurrent": { "message": "開く" },
+  "openInNewTab": { "message": "新しいタブで開く" },
   "actions": { "message": "操作" },
   "folderName": { "message": "フォルダ名" },
   "targetFolder": { "message": "移動先フォルダ" },

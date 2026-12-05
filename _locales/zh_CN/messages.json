@@ -136,6 +136,7 @@
   "contextAddTab": { "message": "添加此分页" },
   "contextAddPage": { "message": "添加到 MarkNest" },
   "openInCurrent": { "message": "打开" },
+  "openInNewTab": { "message": "在新分页中打开" },
   "actions": { "message": "操作" },
   "folderName": { "message": "目录名称" },
   "targetFolder": { "message": "目标目录" },

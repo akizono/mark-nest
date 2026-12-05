@@ -17,7 +17,7 @@ import {
   setupFile,
   setupManual
 } from '../scripts/data-service.js';
-import { findFolder, findFolderParent, getSortedChildren } from '../scripts/bookmarks.js';
+import { findBookmark, findFolder, findFolderParent, getSortedChildren } from '../scripts/bookmarks.js';
 import { detectCapabilities, reauthorize } from '../scripts/file-manager.js';
 import { mountFolderPicker } from '../scripts/folder-picker.js';
 import { initPopupResize } from './popup-resize.js';
@@ -253,6 +253,11 @@ function setBatchMode(on) {
   if (on) updateBatchCount();
 }
 
+function openBookmarkUrl(url, newTab) {
+  if (newTab) chrome.tabs.create({ url });
+  else chrome.tabs.update({ url });
+}
+
 function renderBookmarkRow(b, folderId) {
   const row = document.createElement('div');
   row.className = 'tree-item bookmark-row';
@@ -294,9 +299,19 @@ function renderBookmarkRow(b, folderId) {
   } else {
     row.addEventListener('click', (e) => {
       if (dragItem) return;
-      const openNew = e.ctrlKey || e.metaKey;
-      if (openNew) chrome.tabs.create({ url: b.url });
-      else chrome.tabs.update({ url: b.url });
+      // Ctrl/Cmd + click opens in a new tab, plain click navigates the current tab.
+      openBookmarkUrl(b.url, e.ctrlKey || e.metaKey);
+    });
+    row.addEventListener('auxclick', (e) => {
+      if (e.button !== 1) return;
+      e.preventDefault();
+      if (dragItem) return;
+      // Middle click opens in a new tab.
+      openBookmarkUrl(b.url, true);
+    });
+    row.addEventListener('mousedown', (e) => {
+      // Suppress the middle-click autoscroll affordance.
+      if (e.button === 1) e.preventDefault();
     });
     row.addEventListener('contextmenu', (e) => {
       e.preventDefault();
@@ -570,10 +585,8 @@ function showItemMenu(x, y, item) {
   document.querySelectorAll('.menu').forEach((m) => m.remove());
   const menu = document.createElement('div');
   menu.className = 'menu';
-  const left = Math.min(x, window.innerWidth - 160);
-  const top = Math.min(y, window.innerHeight - 120);
-  menu.style.top = `${top}px`;
-  menu.style.left = `${left}px`;
+  menu.style.top = `${y}px`;
+  menu.style.left = `${x}px`;
 
   const addBtn = (label, fn) => {
     const b = document.createElement('button');
@@ -599,6 +612,12 @@ function showItemMenu(x, y, item) {
     addBtn(t('delete'), () => promptDeleteFolder(item.id));
   }
   if (item.type === 'bookmark') {
+    const data = getCached();
+    const found = data ? findBookmark(data, item.id) : null;
+    const bookmark = found?.bookmark || null;
+    if (bookmark?.url) {
+      addBtn(t('openInNewTab'), () => openBookmarkUrl(bookmark.url, true));
+    }
     addBtn(t('edit'), () => promptEditBookmark(item.id));
     addBtn(t('move'), () => promptMoveBookmark(item.id));
     addBtn(t('delete'), async () => {
@@ -609,6 +628,14 @@ function showItemMenu(x, y, item) {
   }
 
   document.body.appendChild(menu);
+  // Keep the menu inside the popup viewport (its height varies by item type).
+  const rect = menu.getBoundingClientRect();
+  if (rect.bottom > window.innerHeight - 4) {
+    menu.style.top = `${Math.max(4, window.innerHeight - rect.height - 4)}px`;
+  }
+  if (rect.right > window.innerWidth - 4) {
+    menu.style.left = `${Math.max(4, window.innerWidth - rect.width - 4)}px`;
+  }
   const close = (e) => {
     if (!menu.contains(e.target)) {
       menu.remove();

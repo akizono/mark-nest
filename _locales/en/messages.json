@@ -136,6 +136,7 @@
   "contextAddTab": { "message": "Add this tab" },
   "contextAddPage": { "message": "Add to MarkNest" },
   "openInCurrent": { "message": "Open" },
+  "openInNewTab": { "message": "Open in new tab" },
   "actions": { "message": "Actions" },
   "folderName": { "message": "Folder name" },
   "targetFolder": { "message": "Target folder" },
