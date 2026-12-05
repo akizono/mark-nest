@@ -6,6 +6,7 @@
   <title>MarkNest</title>
   <link rel="stylesheet" href="../assets/shared.css" />
   <link rel="stylesheet" href="popup.css" />
+  <script src="popup-size-boot.js"></script>
 </head>
 <body>
   <div id="app">
@@ -63,6 +64,19 @@
   </div>
 
   <div id="dialogRoot"></div>
+
+  <div id="resizeLayer" class="resize-layer" aria-hidden="true">
+    <div class="rz rz-n" data-resize="n"></div>
+    <div class="rz rz-s" data-resize="s"></div>
+    <div class="rz rz-w" data-resize="w"></div>
+    <div class="rz rz-e" data-resize="e"></div>
+    <div class="rz rz-nw" data-resize="nw"></div>
+    <div class="rz rz-ne" data-resize="ne"></div>
+    <div class="rz rz-sw" data-resize="sw"></div>
+    <div class="rz rz-se" data-resize="se"></div>
+  </div>
+  <div id="resizeTip" class="resize-tip hidden"></div>
+
   <script type="module" src="popup.js"></script>
 </body>
 </html>

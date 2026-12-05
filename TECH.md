@@ -7,6 +7,7 @@
 3. **添加书签入口**：工具栏图标右键（`contexts: ['action']`）+ 页面右键
 4. **存储三档**：directory → file → manual；权限失效优先重新授权
 5. **最低版本**：Chrome 120+
+6. **Popup 尺寸可调**：四边/四角拖拽调整（320×360 ~ 800×600，Chrome 硬上限），`--popup-w`/`--popup-h` 驱动 `<html>/<body>` 尺寸；尺寸写入 `localStorage`（同步，供 `popup-size-boot.js` 首帧前恢复）+ `chrome.storage.local`（`popupSize` 镜像）；双击边框恢复 380×560
 
 ## 数据流
 

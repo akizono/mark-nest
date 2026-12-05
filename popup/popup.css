@@ -1,15 +1,23 @@
+:root {
+  /* Overridden at runtime by popup-size-boot.js / popup-resize.js */
+  --popup-w: 380px;
+  --popup-h: 560px;
+  --resize-edge: 4px;
+  --resize-corner: 12px;
+}
+
+html,
 body {
-  width: 380px;
-  min-height: 420px;
-  max-height: 560px;
+  width: var(--popup-w);
+  height: var(--popup-h);
   overflow: hidden;
 }
 
 #app {
   display: flex;
   flex-direction: column;
-  height: 560px;
-  max-height: 560px;
+  width: 100%;
+  height: 100%;
   background: var(--surface);
 }
 
@@ -47,6 +55,7 @@ body {
 
 .panel {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   padding: 10px 12px;
 }
@@ -138,3 +147,142 @@ body {
   margin: 0 0 6px;
   font-size: 15px;
 }
+
+/* ---------- Popup resize handles ---------- */
+
+.resize-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.rz {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.rz::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 120ms ease;
+}
+
+.rz:hover::before,
+.rz.active::before {
+  background: rgba(47, 111, 237, 0.22);
+}
+
+.rz-n,
+.rz-s {
+  left: var(--resize-corner);
+  right: var(--resize-corner);
+  height: var(--resize-edge);
+  cursor: ns-resize;
+}
+
+.rz-n {
+  top: 0;
+}
+
+.rz-s {
+  bottom: 0;
+}
+
+.rz-w,
+.rz-e {
+  top: var(--resize-corner);
+  bottom: var(--resize-corner);
+  width: var(--resize-edge);
+  cursor: ew-resize;
+}
+
+.rz-w {
+  left: 0;
+}
+
+.rz-e {
+  right: 0;
+}
+
+.rz-nw,
+.rz-ne,
+.rz-sw,
+.rz-se {
+  width: var(--resize-corner);
+  height: var(--resize-corner);
+}
+
+.rz-nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.rz-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.rz-sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.rz-se {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}
+
+/* Subtle grip so the bottom-right corner is discoverable */
+.rz-se::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(92, 101, 112, 0.5) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.rz-se:hover::after {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--accent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+html.resizing,
+html.resizing * {
+  user-select: none !important;
+}
+
+.resize-tip {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 1300;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(26, 29, 35, 0.86);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.24);
+}
+

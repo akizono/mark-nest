@@ -20,6 +20,7 @@ import {
 import { findFolder, findFolderParent, getSortedChildren } from '../scripts/bookmarks.js';
 import { detectCapabilities, reauthorize } from '../scripts/file-manager.js';
 import { mountFolderPicker } from '../scripts/folder-picker.js';
+import { initPopupResize } from './popup-resize.js';
 import {
   applyI18n,
   escapeHtml,
@@ -1191,6 +1192,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 window.addEventListener('focus', () => softRefreshTree());
+
+// Restore persisted popup dimensions before the gate/main views render.
+initPopupResize().catch((err) => console.error(err));
 
 start().catch((err) => {
   console.error(err);

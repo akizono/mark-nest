@@ -15,6 +15,7 @@ const KEYS = {
   lastSelectedFolderId: 'lastSelectedFolderId',
   pendingDiskSync: 'pendingDiskSync', // crash/close safety buffer until JSON write finishes
   showUrlInList: 'showUrlInList', // popup list shows URL when true; default false
+  popupSize: 'popupSize', // { w, h } persisted popup dimensions in px
   stats: 'stats'
 };
 
@@ -42,7 +43,8 @@ const DEFAULTS = {
   [KEYS.pendingData]: null,
   [KEYS.lastSelectedFolderId]: 'root',
   [KEYS.pendingDiskSync]: null,
-  [KEYS.showUrlInList]: false
+  [KEYS.showUrlInList]: false,
+  [KEYS.popupSize]: { w: 380, h: 560 }
 };
 
 export async function getConfig(keys = Object.values(KEYS)) {
